@@ -1,0 +1,78 @@
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-lg-4">
+            <mat-card>
+                <mat-card-header>
+                    <mat-icon class="me-2">school</mat-icon>
+                    <mat-card-title>Add Student</mat-card-title>
+                </mat-card-header>
+                <mat-card-content>
+                    <mat-form-field appearance="outline" class="w-100">
+                        <mat-label>First Name</mat-label>
+                        <mat-icon matPrefix>person</mat-icon>
+                        <input matInput placeholder="Enter First Name" #firstName>
+                    </mat-form-field>
+                    <mat-form-field appearance="outline" class="w-100">
+                        <mat-label>Last Name</mat-label>
+                        <mat-icon matPrefix>person</mat-icon>
+                        <input matInput placeholder="Enter Last Name" #lastName>
+                    </mat-form-field>
+                    <mat-form-field appearance="outline" class="w-100">
+                        <mat-label>Email</mat-label>
+                        <mat-icon matPrefix>email</mat-icon>
+                        <input matInput placeholder="Enter Email" #email>
+                    </mat-form-field>
+                    <mat-form-field appearance="outline" class="w-100">
+                        <mat-label>Contact</mat-label>
+                        <mat-icon matPrefix>phone</mat-icon>
+                        <input matInput placeholder="Enter Contact" #contact>
+                    </mat-form-field>
+                    <button *ngIf="!isInEditMode" (click)="onStudentAdd()" mat-raised-button color="primary" class="w-100">
+                        <mat-icon>person_add</mat-icon>
+                        Add Student
+                    </button>
+                    <button *ngIf="isInEditMode" (click)="onStudentUpdate()" mat-raised-button color="accent" class="w-100">
+                        <mat-icon>edit</mat-icon>
+                        Update Student
+                    </button>
+                </mat-card-content>
+            </mat-card>
+        </div>
+        
+        <div class="col-lg-8">
+            <table class="table table-bordered table-hover text-center">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Sr.No</th>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>Contact</th>
+                        <th>Edit</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let student of studentArr; let i = index">
+                        <td>{{ i + 1 }}</td>
+                        <td>{{ student.firstName }} {{ student.lastName }}</td>
+                        <td>{{ student.email }}</td>
+                        <td>{{ student.contact }}</td>
+                        <td>
+                            <button mat-raised-button color="primary" (click)="onEdit(student)">
+                                <mat-icon>edit</mat-icon>
+                            </button>
+                        </td>
+                        <td>
+                            <button mat-raised-button color="warn" (click)="onRemove(student.stdId)">
+                                <mat-icon>delete</mat-icon>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr *ngIf="studentArr.length === 0">
+                        <td colspan="6" class="text-center">No Students Found</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    </div>
